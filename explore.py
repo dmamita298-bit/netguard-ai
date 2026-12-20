@@ -1,0 +1,23 @@
+import pandas as pd
+
+train = pd.read_csv("data/UNSW_NB15_training-set.csv")
+test = pd.read_csv("data/UNSW_NB15_testing-set.csv")
+
+print("Taille train :", train.shape)
+print("Taille test  :", test.shape)
+print()
+print("Colonnes :", list(train.columns))
+print()
+print("Colonnes texte (categorielles) :", list(train.select_dtypes(include="object").columns))
+print()
+print("Valeurs manquantes (train) :", train.isnull().sum().sum())
+print("Doublons (train) :", train.duplicated().sum())
+print()
+print("Repartition label (0=normal, 1=attaque) - train")
+print(train["label"].value_counts())
+print()
+print("Repartition label - test")
+print(test["label"].value_counts())
+print()
+print("Repartition attack_cat - test")
+print(test["attack_cat"].value_counts())
